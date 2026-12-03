@@ -194,11 +194,30 @@
 }
 .hc-demo .hc-flow-scrubber input[type="range"] {
   flex: 1 1 auto;
-  min-width: 100px;
+  min-width: 60px;
+  width: 0;
   accent-color: var(--hc-ink);
   cursor: pointer;
 }
 .hc-demo .hc-flow-svg { max-width: 620px; margin: 0 auto; }
+.hc-demo .hc-flow-endpoints {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1b4d89;
+}
+.hc-demo .hc-flow-endpoints span:last-child { grid-column: 3; color: var(--hc-teal); }
+.hc-demo .hc-flow-state { font-size: 16px; fill: var(--hc-brick); }
+@media (max-width: 560px) {
+  .hc-demo .hc-flow-state { font-size: 22px; }
+}
+@media (max-width: 400px) {
+  .hc-demo .hc-flow-state { font-size: 29px; }
+}
 
 /* Generation view toggle & proposal-square highlights (Figure 06) */
 .hc-demo .hc-proposal-box { fill: none; stroke: #8c8c88; stroke-width: 1.2; stroke-dasharray: 4 3; }

@@ -95,14 +95,12 @@ export function sampleGeneration({ seed = DEFAULT_SEED, count = DEFAULT_COUNT, b
   const proposal = random => [budget * (2 * random() - 1), budget * (2 * random() - 1)];
   const rejectionRandom = makeRandom(seed);
   const rejectionPoints = [];
-  const rejectedPreview = [];
   let attempts = 0;
   const cap = capMultiplier * count;
   while (rejectionPoints.length < count && attempts < cap) {
     const point = proposal(rejectionRandom);
     attempts += 1;
     if (point[0] >= 0 && point[1] >= 0 && point[0] + point[1] <= budget) rejectionPoints.push(point);
-    else if (rejectedPreview.length < 360) rejectedPreview.push(point);
   }
   const projectionRandom = makeRandom(seed);
   const projectedPoints = [];
@@ -121,7 +119,7 @@ export function sampleGeneration({ seed = DEFAULT_SEED, count = DEFAULT_COUNT, b
     budget,
     rejection: {
       points: rejectionPoints,
-      rejectedPreview,
+      rejectedPreview: rawProposals.filter((_, index) => movedFromOutside[index]),
       proposals: attempts,
       cap,
       capped: rejectionPoints.length < count,
@@ -410,7 +408,7 @@ export function mountMechanism(root) {
 }
 
 function generationPlot(points, moved, label, options = {}) {
-  const { view = 'feasible', rawProposals = null, rejectedPreview = null } = options;
+  const { view = 'feasible', rawProposals = null, rejectedProposals = null } = options;
   const isProposal = view === 'proposal';
   const toX = isProposal ? value => 173 + 125 * value : value => 48 + 250 * value;
   const toY = isProposal ? value => 157 - 125 * value : value => 282 - 250 * value;
@@ -431,8 +429,8 @@ function generationPlot(points, moved, label, options = {}) {
   const meanMark = mean ? `<path class="hc-sample-mean" d="M ${toX(mean[0]) - 5} ${toY(mean[1]) - 5} l 10 10 M ${toX(mean[0]) - 5} ${toY(mean[1]) + 5} l 10 -10"/>` : '';
   if (isProposal) {
     let extras = `<rect class="hc-proposal-box" x="48" y="32" width="250" height="250"/>`;
-    if (rejectedPreview) {
-      extras += rejectedPreview.map(pt => `<circle class="hc-rejected-dot" cx="${toX(pt[0])}" cy="${toY(pt[1])}" r="1.4"/>`).join('');
+    if (rejectedProposals) {
+      extras += rejectedProposals.map(pt => `<circle class="hc-rejected-dot" cx="${toX(pt[0])}" cy="${toY(pt[1])}" r="1.4"/>`).join('');
     }
     if (rawProposals && moved) {
       extras += `<rect class="hc-origin-quad" x="48" y="157" width="125" height="125"/>`;
@@ -475,7 +473,7 @@ export function mountGeneration(root) {
       <div class="hc-actions"><button class="hc-button" data-resample type="button">Resample</button><button class="hc-button" data-reset type="button">Reset</button></div>
     </div>
     <div class="hc-generation-layout"><figure><figcaption>Rejection sampling</figcaption><svg viewBox="0 0 345 325" role="img" aria-label="Rejection samples" data-rejection-plot></svg><p class="hc-cloud-note" data-rejection-note></p></figure><figure><figcaption>Euclidean projection</figcaption><svg viewBox="0 0 345 325" role="img" aria-label="Projected samples" data-projection-plot></svg><p class="hc-cloud-note" data-projection-note></p></figure></div>
-    <p class="hc-legend hc-generation-legend"><span class="hc-legend-item"><i class="hc-key-dot" aria-hidden="true"></i>Retained sample</span><span class="hc-legend-item"><i class="hc-key-boundary" aria-hidden="true"></i>Moved to boundary</span><span class="hc-legend-item"><i class="hc-key-stack" aria-hidden="true"></i>Area ∝ coincident count</span><span class="hc-legend-item"><i class="hc-key-cross" aria-hidden="true">×</i>Sample mean</span><span class="hc-legend-item"><i class="hc-key-ring" aria-hidden="true"></i>Target mean</span></p>
+    <p class="hc-legend hc-generation-legend"><span class="hc-legend-item"><i class="hc-key-dot" aria-hidden="true"></i>Retained sample</span><span class="hc-legend-item"><i class="hc-key-boundary" aria-hidden="true"></i>Moved to boundary</span><span class="hc-legend-item"><i class="hc-key-stack" aria-hidden="true"></i>Area ∝ coincident count</span><span class="hc-legend-item"><i class="hc-key-cross" aria-hidden="true">×</i>Mean of shown outputs</span><span class="hc-legend-item"><i class="hc-key-ring" aria-hidden="true"></i>Target mean</span></p>
     <div class="hc-gen-summary" data-gen-summary aria-live="polite" aria-atomic="true"></div>
     <p class="hc-result-line" data-generation-warning aria-live="polite" hidden></p>
     <details class="hc-details"><summary>Sample statistics &amp; analytic reference</summary>
@@ -488,13 +486,23 @@ export function mountGeneration(root) {
       button.setAttribute('aria-pressed', String(button.dataset.genView === view));
     }
     const result = sampleGeneration({ seed });
-    root.querySelector('[data-rejection-plot]').innerHTML = generationPlot(result.rejection.points, null, 'Rejection sampling', { view, rejectedPreview: result.rejection.rejectedPreview });
+    let kept = result.rejection.points;
+    let rejectedProposals = null;
+    let rejectionNote = `${result.rejection.returned} kept from ${result.rejection.proposals.toLocaleString('en-US')} proposals`;
+    if (view === 'proposal') {
+      // Both panels use every draw in the same prefix, including every rejection.
+      const { rawProposals, movedFromOutside } = result.projected;
+      kept = rawProposals.filter((_, index) => !movedFromOutside[index]);
+      rejectedProposals = result.rejection.rejectedPreview;
+      rejectionNote = `First ${rawProposals.length} proposals: ${kept.length} kept, ${rejectedProposals.length} rejected (gray).`;
+    }
+    root.querySelector('[data-rejection-plot]').innerHTML = generationPlot(kept, null, 'Rejection sampling', { view, rejectedProposals });
     root.querySelector('[data-projection-plot]').innerHTML = generationPlot(result.projected.points, result.projected.movedFromOutside, 'Euclidean projection', { view, rawProposals: result.projected.rawProposals });
-    root.querySelector('[data-rejection-note]').textContent = `${result.rejection.returned} kept from ${result.rejection.proposals.toLocaleString('en-US')} proposals`;
+    root.querySelector('[data-rejection-note]').textContent = rejectionNote;
     root.querySelector('[data-projection-note]').textContent = `${result.projected.originCount} / ${result.projected.returned} samples coincide at (0, 0)`;
     const boundaryPct = percent(result.projected.movedToBoundary / result.projected.returned);
     const originPct = percent(result.projected.originCount / result.projected.returned);
-    root.querySelector('[data-gen-summary]').innerHTML = `<div><strong>Rejection:</strong> <span class="is-teal">${percent(result.rejection.acceptance)}</span> acceptance (analytic 12.5%), mean ${pair(result.rejection.mean)}</div><div><strong>Projection:</strong> <span class="is-brick">${boundaryPct}</span> on boundary (origin ${originPct}), mean ${pair(result.projected.mean)}</div>`;
+    root.querySelector('[data-gen-summary]').innerHTML = `<div><strong>Full rejection run:</strong> <span class="is-teal">${percent(result.rejection.acceptance)}</span> kept (${result.rejection.returned} of ${result.rejection.proposals.toLocaleString('en-US')}), mean ${pair(result.rejection.mean)}</div><div><strong>Projection:</strong> <span class="is-brick">${boundaryPct}</span> on boundary (origin ${originPct}), mean ${pair(result.projected.mean)}</div>`;
     root.querySelector('[data-sample-rows]').innerHTML = `<tr><th scope="row">Rejection</th><td>${result.rejection.proposals.toLocaleString('en-US')}</td><td>${result.rejection.returned} / ${result.rejection.valid}</td><td>${pair(result.rejection.mean)}</td></tr><tr><th scope="row">Projection</th><td>${result.projected.proposals}</td><td>${result.projected.returned} / ${result.projected.valid}</td><td>${pair(result.projected.mean)}</td></tr>`;
     const capText = result.rejection.capped ? ` Rejection reached its ${result.rejection.cap} candidate cap and returned only ${result.rejection.returned} samples.` : '';
     root.querySelector('[data-generation-status]').textContent = `Measured acceptance: ${percent(result.rejection.acceptance)}. Projection moved ${result.projected.movedToBoundary} / ${result.projected.returned} outside candidates to the boundary (${boundaryPct}).${capText}`;
@@ -577,9 +585,6 @@ export function mountFlowTransport(root) {
     <line x1="496" y1="36" x2="496" y2="258" stroke="#c8c8c4" stroke-width="1.1"/>
     ${paths.map((p, i) => i === trackedIdx ? '' : `<path d="${curvePath(p)}" fill="none" stroke="#9eb3b2" stroke-width="1.2" opacity="0.72"/>`).join('')}
     <path d="${curvePath(paths[trackedIdx])}" fill="none" stroke="#a84a32" stroke-width="2.2"/>
-    <text x="104" y="278" text-anchor="middle" font-size="13" fill="#1b4d89" font-weight="500">Prior p₀ (t = 0)</text>
-    <text x="300" y="278" text-anchor="middle" font-size="12.5" fill="#5c5c5c">Generation time t →</text>
-    <text x="496" y="278" text-anchor="middle" font-size="13" fill="#1f6f6d" font-weight="500">Target p₁ (t = 1)</text>
   `;
 
   let currentT = 0.5;
@@ -593,9 +598,10 @@ export function mountFlowTransport(root) {
         <button class="hc-button" type="button" data-flow-play>Play</button>
         <button class="hc-button" type="button" data-flow-reset>Reset</button>
       </div>
-      <label class="hc-flow-scrubber" for="${id}-t"><span>Time</span><input id="${id}-t" type="range" min="0" max="1" step="0.01" value="0.50" aria-label="Generation time t"><output for="${id}-t" data-flow-t>t = 0.50</output></label>
+      <label class="hc-flow-scrubber" for="${id}-t"><span>Generation time</span><input id="${id}-t" type="range" min="0" max="1" step="0.01" value="0.50" aria-label="Generation time t"><output for="${id}-t" data-flow-t>t = 0.50</output></label>
     </div>
-    <svg class="hc-flow-svg" viewBox="0 0 600 294" role="img" aria-label="Interactive flow transport from a normal prior to a bimodal target"></svg>`;
+    <svg class="hc-flow-svg" viewBox="0 24 600 240" role="img" aria-label="Interactive flow transport from a normal prior to a bimodal target"></svg>
+    <div class="hc-flow-endpoints"><span>Prior (t = 0)</span><span>Target (t = 1)</span></div>`;
 
   const svg = root.querySelector('svg');
   const playBtn = root.querySelector('[data-flow-play]');
@@ -614,10 +620,9 @@ export function mountFlowTransport(root) {
     svg.innerHTML = `<title>Flow transport at generation time t = ${currentT.toFixed(2)}</title>
       ${staticBg}
       <line x1="${cx.toFixed(1)}" y1="30" x2="${cx.toFixed(1)}" y2="258" stroke="#5c5c5c" stroke-width="1.1" stroke-dasharray="4 3"/>
-      <text x="${cx.toFixed(1)}" y="21" text-anchor="middle" font-size="12" fill="#141414" font-weight="600">t = ${currentT.toFixed(2)}</text>
       ${particles}
       <circle cx="${cx.toFixed(1)}" cy="${trackedY.toFixed(1)}" r="5.5" fill="#a84a32" stroke="#ffffff" stroke-width="1.8"/>
-      <text class="hc-point-label" x="${(cx + labelDx).toFixed(1)}" y="${(trackedY - 8).toFixed(1)}" text-anchor="${labelAnchor}" style="fill:#a84a32;font-size:14px;">${plotVariable('z', 't')}</text>`;
+      <text class="hc-point-label hc-flow-state" x="${(cx + labelDx).toFixed(1)}" y="${(trackedY - 8).toFixed(1)}" text-anchor="${labelAnchor}">${plotVariable('z', 't')}</text>`;
     sliderEl.value = currentT.toFixed(2);
     outEl.textContent = `t = ${currentT.toFixed(2)}`;
     playBtn.textContent = playing ? 'Pause' : 'Play';

@@ -1,5 +1,5 @@
 // Unified geometric process animations for Figures 03 (Bisection), 04 (Hom-PGD), and 06 (Gauge Flow Matching).
-// All three share the exact 640x256 B <-> K template and semantic palette (#1b4d89 / #1f6f6d / #a84a32).
+// All three share the B <-> K layout and semantic palette (#1b4d89 / #1f6f6d / #a84a32).
 
 const NS = 'http://www.w3.org/2000/svg';
 const COL = Object.freeze({
@@ -44,7 +44,7 @@ function makeMarker(id, fill, size = 7) {
 }
 
 function headingText(x, y, fill, prefix, sym, suffix = '') {
-  const t = el('text', { x, y, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 600, fill });
+  const t = el('text', { x, y, class: 'hm-space-label', 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 600, fill });
   t.append(document.createTextNode(prefix));
   t.append(el('tspan', { class: 'figure-symbol', 'font-weight': 400 }, sym));
   if (suffix) t.append(document.createTextNode(suffix));
@@ -106,6 +106,10 @@ function createAnimator(host, spec) {
   track.append(fill);
 
   svg.before(bar, track);
+  // Keep the accessible title in place while replacing the poster with live frames.
+  const scene = el('g', { class: 'hm-process-scene' });
+  svg.replaceChildren(...svg.querySelectorAll(':scope > title, :scope > desc'), scene);
+  svg.setAttribute('viewBox', '0 0 640 226');
 
   const totalDur = spec.phaseDurations.reduce((a, b) => a + b, 0);
   const phaseStarts = [];
@@ -143,7 +147,7 @@ function createAnimator(host, spec) {
   function draw() {
     const state = phaseAt(timeMs);
     fill.style.transform = `scaleX(${state.norm.toFixed(4)})`;
-    spec.render(svg, statusEl, state.phase, state.u);
+    spec.render(scene, statusEl, state.phase, state.u);
   }
 
   function tick(ts) {
@@ -290,11 +294,10 @@ function buildBisectionSpec() {
   const pK0 = toK([0, 0]);
   const pKRaw = toK(xRaw);
 
-  // Phases: 0 = inverse map Φ⁻¹, 1..6 = bisection iters 1..6, 7 = hold converged
+  // Phases: 0 = inverse map Φ⁻¹, 1..6 = bisection iters 1..6, 7 = hold the last iterate
   const phaseDurations = [1100, 1150, 1150, 1200, 1050, 1000, 1000, 2200];
 
-  function render(svg, statusEl, phase, u) {
-    svg.setAttribute('viewBox', '0 0 640 256');
+  function render(scene, statusEl, phase, u) {
     const nodes = [];
     const defs = el('defs');
     defs.append(makeMarker('bi-arr-blue', COL.blue, 7));
@@ -321,7 +324,7 @@ function buildBisectionSpec() {
       opacity: invActive ? 1 : 0.45, 'marker-end': 'url(#bi-arr-blue)',
     }));
     const invLbl = el('text', { x: 320, y: 68, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': invActive ? 600 : 400, fill: COL.blue, opacity: invActive ? 1 : 0.65 });
-    invLbl.append(document.createTextNode('1. '), el('tspan', { class: 'figure-symbol' }, 'Φ'), el('tspan', { 'baseline-shift': 'super', 'font-size': '72%' }, '−1'));
+    invLbl.append(el('tspan', { class: 'figure-symbol' }, 'Φ'), el('tspan', { 'baseline-shift': 'super', 'font-size': '72%' }, '−1'));
     nodes.push(invLbl);
 
     nodes.push(el('path', {
@@ -330,7 +333,7 @@ function buildBisectionSpec() {
       opacity: fwdActive || phase === 7 ? 1 : 0.45, 'marker-end': 'url(#bi-arr-teal)',
     }));
     const fwdLbl = el('text', { x: 320, y: 198, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': fwdActive ? 600 : 400, fill: COL.teal, opacity: fwdActive || phase === 7 ? 1 : 0.65 });
-    fwdLbl.append(document.createTextNode('3. '), el('tspan', { class: 'figure-symbol' }, 'Φ'), document.createTextNode(' + check'));
+    fwdLbl.append(el('tspan', { class: 'figure-symbol' }, 'Φ'), document.createTextNode(' + check'));
     nodes.push(fwdLbl);
 
     // Full ray & full curved path (faint reference)
@@ -422,7 +425,7 @@ function buildBisectionSpec() {
         : '<span class="hm-anim-tag hm-anim-tag--ball">check Φ(z)</span>';
       statusEl.innerHTML = `<strong>Bisect ${st.iter}/6:</strong> ‖z<sub>mid</sub>‖ = ${zNorm} · [${curLo.toFixed(2)}, ${curHi.toFixed(2)}] ${badge}`;
     } else {
-      // Phase 7: converged verified feasible decision
+      // Phase 7: verified feasible endpoint
       const zF = toB(zFinal);
       const xF = toK(xFinal);
       nodes.push(el('circle', { cx: pBRaw[0], cy: pBRaw[1], r: 4.5, fill: COL.brick, stroke: COL.white, 'stroke-width': 1.5, opacity: 0.7 }));
@@ -436,16 +439,10 @@ function buildBisectionSpec() {
       xLbl.append(document.createTextNode('verified '), el('tspan', { class: 'figure-symbol' }, 'x'));
       nodes.push(xLbl);
 
-      statusEl.innerHTML = `<strong>Converged (6/6):</strong> verified feasible <em>x</em> ∈ <em>K</em> <span class="hm-anim-tag hm-anim-tag--ok">width 0.016</span>`;
+      statusEl.innerHTML = `<strong>After six checks:</strong> verified feasible <em>x</em> ∈ <em>K</em> <span class="hm-anim-tag hm-anim-tag--ok">bracket width ${(hi - lo).toFixed(3)}</span>`;
     }
 
-    // Bottom axis captions
-    nodes.push(el('text', { x: B_CX, y: 242, 'text-anchor': 'middle', 'font-size': 11.5, fill: COL.muted }, '2. Binary search halves the straight ray in B'));
-    const rightCap = el('text', { x: K_CX, y: 242, 'text-anchor': 'middle', 'font-size': 11.5, fill: COL.muted });
-    rightCap.append(document.createTextNode('Dashed: approx. Φ(∂B) · Solid: verified boundary ∂'), el('tspan', { class: 'figure-symbol' }, 'K'));
-    nodes.push(rightCap);
-
-    svg.replaceChildren(...nodes);
+    scene.replaceChildren(...nodes);
   }
 
   return { phaseDurations, render };
@@ -495,11 +492,10 @@ function buildHomPgdSpec() {
   const kPath = boundaryLoop(K_CX, CY, K_SCALE, convexR);
   const xStarPx = toK(xStar);
 
-  // Phases: 0 = init, 1..6 = iter 0..5, 7 = hold converged
+  // Phases: 0 = init, 1..6 = iter 0..5, 7 = hold the last iterate
   const phaseDurations = [850, 1100, 1100, 1300, 1300, 1250, 1200, 2200];
 
-  function render(svg, statusEl, phase, u) {
-    svg.setAttribute('viewBox', '0 0 640 256');
+  function render(scene, statusEl, phase, u) {
     const nodes = [];
     const defs = el('defs');
     defs.append(makeMarker('pgd-arr-brick', COL.brick, 6.5));
@@ -510,9 +506,7 @@ function buildHomPgdSpec() {
     defs.append(clip);
     nodes.push(defs);
 
-    const hLeft = el('text', { x: B_CX, y: 22, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 600, fill: COL.blue });
-    hLeft.append(document.createTextNode('Updates in '), el('tspan', { class: 'figure-symbol', 'font-weight': 400 }, 'B'), document.createTextNode(' (cheap Π'), el('tspan', { 'baseline-shift': 'sub', 'font-size': '72%' }, 'B'), document.createTextNode(')'));
-    nodes.push(hLeft);
+    nodes.push(headingText(B_CX, 22, COL.blue, 'Updates in ', 'B'));
     nodes.push(headingText(K_CX, 22, COL.teal, 'Feasible iterates in ', 'K'));
 
     // Unit ball B
@@ -618,7 +612,7 @@ function buildHomPgdSpec() {
         : `<span class="hm-anim-tag hm-anim-tag--ok">‖z̃‖ = ${it.normTilde.toFixed(2)} (inside B)</span>`;
       statusEl.innerHTML = `<strong>Iter ${it.k + 1}/6:</strong> ${tag} · <em>f</em>(<em>x</em><sub>${it.k + 1}</sub>) = ${it.fVal.toFixed(2)}`;
     } else {
-      // Phase 7: converged summary with last radial projection visible
+      // Phase 7: report the last iterate and its objective value
       const last = iters[iters.length - 1];
       const pTilde = toB(last.zTilde);
       const pNext = toB(last.zNext);
@@ -630,18 +624,13 @@ function buildHomPgdSpec() {
       nodes.push(el('circle', { cx: pNext[0], cy: pNext[1], r: 6, fill: COL.teal, stroke: COL.white, 'stroke-width': 1.8 }));
       nodes.push(el('circle', { cx: xNext[0], cy: xNext[1], r: 6, fill: COL.teal, stroke: COL.white, 'stroke-width': 1.8 }));
       const xEndLbl = el('text', { x: xNext[0] + 10, y: xNext[1] - 4, class: 'hm-svg-halo', 'font-size': 12, 'font-weight': 600, fill: COL.teal });
-      xEndLbl.append(el('tspan', { class: 'figure-symbol' }, 'x'), el('tspan', { 'baseline-shift': 'sub', 'font-size': '72%' }, 'opt'));
+      xEndLbl.append(el('tspan', { class: 'figure-symbol' }, 'x'), el('tspan', { 'baseline-shift': 'sub', 'font-size': '72%' }, String(iters.length)));
       nodes.push(xEndLbl);
       const fInit = fObj(iters[0].x).toFixed(2);
-      statusEl.innerHTML = `<strong>Converged:</strong> <em>f</em> dropped ${fInit} → ${last.fVal.toFixed(2)} <span class="hm-anim-tag hm-anim-tag--ok">no oracle over K</span>`;
+      statusEl.innerHTML = `<strong>After ${iters.length} steps</strong> · Objective ${fInit} → ${last.fVal.toFixed(2)}`;
     }
 
-    nodes.push(el('text', { x: B_CX, y: 242, 'text-anchor': 'middle', 'font-size': 11.5, fill: COL.muted }, 'Exact radial norm clipping keeps z in B'));
-    const capR = el('text', { x: K_CX - 6, y: 242, 'text-anchor': 'middle', 'font-size': 11.5, fill: COL.muted });
-    capR.append(document.createTextNode('Every iterate stays feasible (dashed: level sets of '), el('tspan', { class: 'figure-symbol' }, 'f'), document.createTextNode(')'));
-    nodes.push(capR);
-
-    svg.replaceChildren(...nodes);
+    scene.replaceChildren(...nodes);
   }
 
   return { phaseDurations, render };
@@ -766,8 +755,7 @@ function buildGfmSpec() {
     return [lerp(path[i0][0], path[i1][0], f), lerp(path[i0][1], path[i1][1], f)];
   }
 
-  function render(svg, statusEl, phase, u) {
-    svg.setAttribute('viewBox', '0 0 640 256');
+  function render(scene, statusEl, phase, u) {
     const nodes = [];
     const defs = el('defs');
     defs.append(makeMarker('gfm-arr-blue', COL.blue, 7));
@@ -791,7 +779,7 @@ function buildGfmSpec() {
       opacity: encActive ? 1 : 0.45, 'marker-end': 'url(#gfm-arr-blue)',
     }));
     const encLbl = el('text', { x: 320, y: 68, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': encActive ? 600 : 400, fill: COL.blue, opacity: encActive ? 1 : 0.65 });
-    encLbl.append(document.createTextNode('1. '), el('tspan', { class: 'figure-symbol' }, 'Φ'), el('tspan', { 'baseline-shift': 'super', 'font-size': '72%' }, '−1'), document.createTextNode(' (train)'));
+    encLbl.append(el('tspan', { class: 'figure-symbol' }, 'Φ'), el('tspan', { 'baseline-shift': 'super', 'font-size': '72%' }, '−1'));
     nodes.push(encLbl);
 
     nodes.push(el('path', {
@@ -800,7 +788,7 @@ function buildGfmSpec() {
       opacity: decActive || phase === 3 ? 1 : 0.45, 'marker-end': 'url(#gfm-arr-teal)',
     }));
     const decLbl = el('text', { x: 320, y: 198, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': decActive ? 600 : 400, fill: COL.teal, opacity: decActive || phase === 3 ? 1 : 0.65 });
-    decLbl.append(document.createTextNode('3. '), el('tspan', { class: 'figure-symbol' }, 'Φ'), document.createTextNode(' (decode)'));
+    decLbl.append(el('tspan', { class: 'figure-symbol' }, 'Φ'));
     nodes.push(decLbl);
 
     // Training data rings in K (always softly visible as ground-truth modes)
@@ -824,7 +812,7 @@ function buildGfmSpec() {
       const bx = (1 - t) * (1 - t) * 370 + 2 * (1 - t) * t * 320 + t * t * 270;
       const by = (1 - t) * (1 - t) * 96 + 2 * (1 - t) * t * 70 + t * t * 96;
       nodes.push(el('circle', { cx: bx, cy: by, r: 4.5, fill: COL.blue, stroke: COL.white, 'stroke-width': 1.5 }));
-      statusEl.innerHTML = '<strong>1/3 Encode:</strong> Φ<sup>−1</sup> maps training data into <em>B</em> <span class="hm-anim-tag hm-anim-tag--ball">target modes</span>';
+      statusEl.innerHTML = '<strong>1. Encode</strong> · Map the example data into <em>B</em>.';
     } else {
       const flowT = phase === 1 ? ease(u) : 1;
       const maxIdx = Math.max(1, Math.floor(flowT * STEPS));
@@ -870,9 +858,9 @@ function buildGfmSpec() {
 
       if (phase === 1) {
         const tag = bounceCount > 0
-          ? '<span class="hm-anim-tag hm-anim-tag--ball">reflecting at ∂B</span>'
-          : '<span class="hm-anim-tag hm-anim-tag--out">prior → target</span>';
-        statusEl.innerHTML = `<strong>2/3 Flow in B:</strong> <em>t</em> = ${flowT.toFixed(2)} · stays in <em>B</em> ${tag}`;
+          ? '<span class="hm-anim-tag hm-anim-tag--ball">boundary hit</span>'
+          : '';
+        statusEl.innerHTML = `<strong>2. Follow the paths</strong> · <em>t</em> = ${flowT.toFixed(2)} ${tag}`;
       } else {
         // Phase 2 (Decode) & Phase 3 (Hold): show decoded particles in K
         const decT = phase === 2 ? ease(u) : 1;
@@ -893,17 +881,14 @@ function buildGfmSpec() {
           }
         }
         if (phase === 2) {
-          statusEl.innerHTML = '<strong>3/3 Decode:</strong> Φ maps ball samples into <em>K</em> <span class="hm-anim-tag hm-anim-tag--ok">100% feasible</span>';
+          statusEl.innerHTML = '<strong>3. Decode</strong> · Map the endpoints from <em>B</em> into <em>K</em>.';
         } else {
-          statusEl.innerHTML = '<strong>Complete:</strong> reflected flow + Φ matches <em>K</em> <span class="hm-anim-tag hm-anim-tag--ok">0 violations</span>';
+          statusEl.innerHTML = '<strong>Decoded points lie in <em>K</em>.</strong>';
         }
       }
     }
 
-    nodes.push(el('text', { x: B_CX, y: 242, 'text-anchor': 'middle', 'font-size': 11.5, fill: COL.muted }, '2. Reflected flow stays inside B (blue dots: bounces)'));
-    nodes.push(el('text', { x: K_CX, y: 242, 'text-anchor': 'middle', 'font-size': 11.5, fill: COL.muted }, 'Rings: training data · Solid dots: decoded samples'));
-
-    svg.replaceChildren(...nodes);
+    scene.replaceChildren(...nodes);
   }
 
   return { phaseDurations, render };

@@ -23,6 +23,9 @@
 }
 
 /* Compact monochrome animation toolbar shared across Figures 03, 04, and 06 */
+.homeomorphism-page [data-hm-anim] {
+  container: hm-animation / inline-size;
+}
 .homeomorphism-page .hm-anim-bar {
   display: flex;
   align-items: center;
@@ -253,6 +256,19 @@
   .homeomorphism-page .hm-controls { gap: 14px; }
   .homeomorphism-page .article-body .hm-deformation { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .homeomorphism-page .article-body .hm-deformation img { width: 144px; margin: auto; }
+}
+@container hm-animation (max-width: 440px) {
+  .homeomorphism-page .hm-anim-bar {
+    display: grid;
+    justify-content: start;
+    gap: 6px;
+  }
+  .homeomorphism-page .hm-anim-status {
+    white-space: normal;
+    overflow: visible;
+  }
+  .hm-process-scene text { font-size: 21px; }
+  .hm-process-scene .hm-space-label { font-size: 26px; }
 }
 @media print {
   .homeomorphism-page .hm-anim-bar,

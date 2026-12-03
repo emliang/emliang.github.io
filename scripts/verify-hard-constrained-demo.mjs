@@ -92,6 +92,13 @@ assert.equal(capped.rejection.capped, true);
 assert.ok(capped.rejection.returned < 512);
 checks += 3;
 
+// The proposal view compares both methods on the same first 512 draws.
+const prefix = baseline.projected.rawProposals;
+const inside = ([x, y]) => x >= 0 && y >= 0 && x + y <= 1;
+assert.deepEqual(prefix.filter(inside), capped.rejection.points);
+assert.deepEqual(prefix.filter(point => !inside(point)), baseline.rejection.rejectedPreview);
+checks += 2;
+
 // Fixed-seed statistical sanity checks against independently derived population values.
 // These finite-sample bounds are regression checks, not empirical proofs of the laws.
 const large = sampleGeneration({ count: 8192 });
