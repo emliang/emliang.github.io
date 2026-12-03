@@ -605,13 +605,14 @@ html { scroll-behavior: smooth; }
 /* Citations & references */
 .blog-page .article-body sup a { font-size: 11.5px; text-decoration: none; padding: 2px 3px; border-radius: 3px; }
 .blog-page .article-body sup a:hover { background: #eef3f9; }
-.blog-page .article-body #references { margin-top: 42px; }
-.blog-page .article-body #references ol { font-size: 13.5px; line-height: 1.8; }
+.blog-page .article-body #references { margin-top: 32px; }
+.blog-page .article-body #references h2 { margin: 32px 0 12px; padding-top: 16px; }
+.blog-page .article-body #references ol { font-size: 13.5px; line-height: 1.55; }
 .blog-page .article-body #references li {
   scroll-margin-top: 92px;
   overflow-wrap: anywhere;
-  margin-bottom: 14px;
-  padding: 6px 10px;
+  margin-bottom: 4px;
+  padding: 2px 10px;
   margin-left: -10px;
   border-radius: 5px;
   transition: background-color .35s ease;
