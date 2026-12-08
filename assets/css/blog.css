@@ -378,6 +378,14 @@ html { scroll-behavior: smooth; }
 }
 .blog-page .method-route { display: block; color: #141414; margin-bottom: 4px; }
 .blog-page .method-route b { font-weight: 600; }
+.blog-page .method-subnote {
+  display: block;
+  margin-top: 5px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #5c5c5c;
+}
+.blog-page .method-subnote strong { color: #2e2e2e; font-weight: 600; }
 .blog-page .method-badge {
   display: inline-block;
   margin-top: 4px;
