@@ -186,7 +186,7 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
     <li><strong>Guidance &amp; correction:</strong> Universal Guidance steers sampling with an objective,<sup><a href="#ref-12" aria-label="Reference 12">[12]</a></sup> while Projected Diffusion and Physics-Constrained Flow Matching apply corrections at different points in the loop.<sup><a href="#ref-13" aria-label="Reference 13">[13]</a></sup><sup><a href="#ref-14" aria-label="Reference 14">[14]</a></sup></li>
     <li><strong>Search:</strong> evaluates and selects continuations without requiring differentiable objectives.</li>
   </ul>
-  <h3>Combining mechanisms</h3>
+  <h3>Hybrid generation pipelines</h3>
   <p>Training can anticipate a sampling correction, while different stages handle complementary requirements. Their order matters: output-space guidance can move a decoded sample outside the feasible set. Guiding within admissible coordinates or correcting for the combined requirements can avoid this conflict. The <a href="https://github.com/emliang/Hard-Constrained-ML-Survey/blob/main/docs/papers/generation.md" target="_blank" rel="noopener noreferrer">generation guide on GitHub ↗</a> covers the complete classification, including discrete interventions, bridge and control formulations.</p>
 
 
