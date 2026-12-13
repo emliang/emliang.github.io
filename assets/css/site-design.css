@@ -124,7 +124,6 @@ body.home-page .topic-section+.topic-section{margin-top:26px}
 body.home-page .paper-item{grid-template-columns:260px minmax(0,1fr);column-gap:28px;padding:20px 0;border-bottom-color:var(--line)}
 body.home-page .paper-item:last-child{border-bottom:0}
 body.home-page .paper-link{font-size:17px;line-height:1.5;color:var(--ink)}
-body.home-page .paper-summary{font-size:15px;line-height:1.55;margin:0 0 9px;text-wrap:pretty}
 body.home-page .authors,body.home-page .authors a{color:#595959;font-size:14px}
 body.home-page .author-self{color:var(--ink);font-weight:600}
 body.home-page .paper-content>.authors+.venue{display:inline;color:var(--muted);background:transparent;padding:0;border-radius:0;font-size:13px;font-weight:500;letter-spacing:0;margin-top:0}
@@ -209,7 +208,6 @@ body.home-page .paper-item{grid-template-columns:minmax(0,1fr);row-gap:10px;colu
 body.home-page .heatwave-paper{grid-template-columns:minmax(0,1fr)}
 body.home-page .paper-link{grid-column:1;grid-row:1;align-self:start;font-size:16px;line-height:1.5;margin:0;overflow-wrap:break-word}
 body.home-page .paper-content{display:block;grid-column:1;grid-row:2;min-width:0}
-body.home-page .paper-summary{font-size:14px}
 body.home-page .authors{font-size:13px;line-height:1.6;margin-bottom:5px}
 body.home-page .paper-content .venue{font-size:13px;line-height:1.6}
 body.home-page .paper-content>.authors+.venue{font-size:12px;margin-top:0}
