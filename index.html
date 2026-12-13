@@ -31,7 +31,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap"
     >
-    <link rel="stylesheet" href="/assets/css/site-design.css?v=20261126b">
+    <link rel="stylesheet" href="/assets/css/site-design.css?v=20261213">
     <link rel="stylesheet" href="/assets/css/site-header.css?v=20261125b">
   </head>
 
@@ -46,14 +46,18 @@
               <h1 id="home-title">LIANG Enming <span lang="zh">梁恩明</span></h1>
               <p class="hero-thesis">Machine learning and optimization with hard constraints.</p>
               <p class="hero-subtitle">Research Assistant Professor <span>City University of Hong Kong</span></p>
-              <p class="hero-bio">
-                I develop methods that respect constraints and scale to real decision-making
-                systems, motivated by applications in power grids, mobility systems, and climate
-                resilience. My work has appeared in Nature Energy, JMLR, ICML, NeurIPS, ICLR,
-                and AAAI. I am seeking a tenure-track Assistant Professor position at the
-                intersection of ML/AI and sustainable systems. I welcome collaborations and
-                discussions about research directions.
-              </p>
+              <div class="hero-bio">
+                <p>
+                  I develop geometry-driven methods for constrained learning, optimization, and
+                  generation, with applications in power grids, climate resilience, and urban
+                  mobility. My work has appeared in <em>Nature Energy</em>, JMLR, ICML,
+                  NeurIPS, ICLR, and AAAI.
+                </p>
+                <p class="hero-position">
+                  I am seeking a <strong>tenure-track Assistant Professor position</strong>
+                  at the intersection of ML/AI and sustainable systems.
+                </p>
+              </div>
               <div class="profile-links" aria-label="Profile links">
                 <a href="mailto:eliang4@cityu.edu.hk">
                   <svg class="inline-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.716.784 13.5 1.75 13.5h12.5A1.75 1.75 0 0 0 16 11.75v-7.5A1.75 1.75 0 0 0 14.25 2.5H1.75ZM1.5 4.25a.25.25 0 0 1 .25-.25h12.5a.25.25 0 0 1 .25.25v.328L8.384 8.655a.75.75 0 0 1-.768 0L1.5 4.578V4.25Zm0 2.133 5.284 3.523a2.25 2.25 0 0 0 2.432 0L14.5 6.383v5.367a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V6.383Z"/></svg>
@@ -99,7 +103,10 @@
               aria-controls="ml-opt"
               data-target="ml-opt"
             >
-              <span class="research-tab-label">ML &hArr; Optimization</span>
+              <span class="research-tab-label">
+                <span class="tab-full">ML &hArr; Optimization</span>
+                <span class="tab-short">ML &amp; Opt.</span>
+              </span>
               <span class="research-tab-count">10</span>
             </button>
             <button
@@ -110,7 +117,10 @@
               aria-controls="ai-sci"
               data-target="ai-sci"
             >
-              <span class="research-tab-label">AI for Sustainability</span>
+              <span class="research-tab-label">
+                <span class="tab-full">AI for Sustainability</span>
+                <span class="tab-short">Sustainability</span>
+              </span>
               <span class="research-tab-count">8</span>
             </button>
           </div>
@@ -129,6 +139,7 @@
                     Heatwave-induced capacity bottlenecks in European electricity grids.
                   </a>
                   <div class="paper-content">
+                    <p class="paper-summary">We map where heatwaves strain Europe’s power grids by raising electricity demand while reducing generation and transmission capacity.</p>
                     <div class="authors">
                       <span class="author-self">Enming Liang</span>,
                       <a href="https://www.mhchen.com/" class="name-link">Minghua Chen</a>, and
@@ -149,6 +160,7 @@
                     Gauge Flow Matching: Efficient Constrained Generative Modeling over General Convex Set and Beyond.
                   </a>
                   <div class="paper-content">
+                    <p class="paper-summary">We train a generative model inside a unit ball, then map its samples back to the original feasible region.</p>
                     <div class="authors">
                       Xinpeng Li, <span class="author-self">Enming Liang</span><sup>&dagger;</sup>,
                       and <a href="https://www.mhchen.com/" class="name-link">Minghua Chen</a><sup>&dagger;</sup>.
@@ -172,6 +184,7 @@
                     Fast Projection-Free Approach (without Optimization Oracle) for Optimization over Compact Convex Set.
                   </a>
                   <div class="paper-content">
+                    <p class="paper-summary">By moving the problem to a unit ball, we replace costly projections onto the original convex set with simple rescaling.</p>
                     <div class="authors">
                       <a href="https://chenghliu.github.io/" class="name-link">Chenghao Liu</a>,
                       <span class="author-self">Enming Liang</span><sup>&dagger;</sup>, and
@@ -192,6 +205,7 @@
                     Homeomorphic Projection to Ensure NN Solution Feasibility for Constrained Optimization.
                   </a>
                   <div class="paper-content">
+                    <p class="paper-summary">We correct infeasible neural network predictions by searching toward a known feasible point in a learned coordinate system.</p>
                     <div class="authors">
                       <span class="author-self">Enming Liang</span>,
                       <a href="https://www.mhchen.com/" class="name-link">Minghua Chen</a>, and
