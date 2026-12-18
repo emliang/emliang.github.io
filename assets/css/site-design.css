@@ -52,6 +52,11 @@ body.home-page .hero-position strong{font-weight:600;color:var(--ink)}
 .home-page .award{font-size:13px;color:var(--blue)}
 .home-page .paper-actions{display:flex;gap:18px;margin-top:8px;font-size:13px;line-height:1.5;font-weight:500}
 .home-page .paper-actions a{color:var(--blue)}
+.home-page .survey-link{white-space:nowrap;font-size:14px;font-weight:500;margin-left:3px}
+.home-page .survey-preprint .venue strong{color:var(--body);font-weight:600}
+#survey-motion{--bg:#fff;--navy:#1b4d89;--samples:#354f94;--rust:#b54935;--wash:#e8edf8;--axes:#8994aa;--hatch:#c7ced9}
+#survey-play{padding:0;border:0;background:none;color:var(--blue);font:inherit;cursor:pointer}
+#survey-play:hover{text-decoration:underline;text-underline-offset:3px}
 .home-page .overview-shell,.home-page .background-shell{border-top:1px solid var(--line);padding-top:34px;margin-top:42px}
 .home-page .overview-shell>p,.home-page .background-shell>p{font-size:16px;line-height:1.8;max-width:840px;margin-bottom:20px}
 .home-page .media-row{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,16fr);gap:32px;align-items:start;max-width:760px;margin:24px auto 0}

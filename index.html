@@ -31,7 +31,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap"
     >
-    <link rel="stylesheet" href="/assets/css/site-design.css?v=20261213">
+    <link rel="stylesheet" href="/assets/css/site-design.css?v=20261218">
+    <script src="/assets/js/survey-motion.js" defer></script>
     <link rel="stylesheet" href="/assets/css/site-header.css?v=20261125b">
   </head>
 
@@ -52,6 +53,7 @@
                   generation, with applications in power grids, climate resilience, and urban
                   mobility. My work has appeared in <em>Nature Energy</em>, JMLR, ICML,
                   NeurIPS, ICLR, and AAAI.
+                  <a class="survey-link" href="/Hard-Constrained-ML-Survey/" target="_blank" rel="noopener noreferrer" aria-label="Hard-Constrained ML Survey">Survey ↗</a>
                 </p>
                 <p class="hero-position">
                   I am seeking a <strong>tenure-track Assistant Professor position</strong>
@@ -83,17 +85,6 @@
             </p>
           </div>
 
-          <article class="survey-preprint" style="margin: 0 0 22px">
-            <a class="paper-link" href="/Hard-Constrained-ML-Survey/">Machine Learning with Hard Constraints: From Prediction to Generation</a>
-            <div class="authors">
-              <span class="author-self">Enming Liang</span> and <a class="name-link" href="https://www.mhchen.com/">Minghua Chen</a> · Preprint,&#160;2026
-            </div>
-            <div class="paper-actions">
-              <a href="/Hard-Constrained-ML-Survey/assets/preprint.pdf">PDF ↗</a>
-              <a href="/Hard-Constrained-ML-Survey/">Project page →</a>
-            </div>
-          </article>
-
           <div class="research-nav" role="tablist" aria-label="Research areas">
             <button
               class="research-tab is-active"
@@ -118,7 +109,7 @@
                 <span class="tab-full">ML &hArr; Optimization</span>
                 <span class="tab-short">ML &amp; Opt.</span>
               </span>
-              <span class="research-tab-count">10</span>
+              <span class="research-tab-count">11</span>
             </button>
             <button
               class="research-tab"
@@ -237,6 +228,68 @@
             <div class="topic-section">
               <h3 class="topic-title">Learning and Optimization with Constraints</h3>
               <div class="paper-list">
+                <article class="paper-item survey-preprint">
+                  <div class="paper-figure">
+                    <svg id="survey-motion" class="paper-image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 154" role="img" aria-labelledby="sm-title sm-desc">
+                      <title id="sm-title">Hard-constrained prediction and generation</title>
+                      <desc id="sm-desc">A prediction outside a clipped disk moves perpendicularly onto its straight boundary. Candidate points move into an annulus, ending in two clusters. Hatched regions are excluded.</desc>
+                      <defs>
+                        <pattern id="sm-hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+                          <path d="M-1 1L1-1M0 4L4 0M3 5L5 3" stroke="var(--hatch)" stroke-width=".62"/>
+                        </pattern>
+                        <g id="sm-axes" fill="none" stroke="var(--axes)" stroke-width=".55">
+                          <path d="M-56 0H56m-3-1.6L56 0l-3 1.6M0 56V-56m-1.6 3L0-56l1.6 3"/>
+                          <path d="M-46-1.6v3.2M46-1.6v3.2M-1.6-46h3.2M-1.6 46h3.2"/>
+                        </g>
+                        <g id="sm-diamond"><path d="M0-4.2L4.2 0 0 4.2-4.2 0Z" stroke="var(--bg)" stroke-width=".95" fill="var(--navy)"/></g>
+                      </defs>
+                      <g text-anchor="middle" fill="var(--ink)" font-family="Georgia,serif" font-weight="bold" font-size="12.4">
+                        <text x="65" y="16">Prediction</text><text x="195" y="16">Generation</text>
+                      </g>
+                      <g transform="translate(65 85)">
+                        <circle r="46" fill="url(#sm-hatch)" stroke="var(--axes)" stroke-width=".77" stroke-dasharray="2 2"/>
+                        <path d="M-11.44-44.56A46 46 0 1 0 44.56 11.44Z" fill="var(--wash)" stroke="var(--navy)" stroke-width="1.08"/>
+                        <use href="#sm-axes"/>
+                        <path d="M-21-54.12L54.12 21" stroke="var(--navy)" stroke-width=".7" stroke-dasharray="2 2"/>
+                        <path d="M-11.44-44.56L44.56 11.44" stroke="var(--navy)" stroke-width="1.25"/>
+                        <g fill="var(--ink)" font-size="9.4" font-family="Georgia,serif" font-style="italic">
+                          <text x="48" y="10">y₁</text><text x="-13" y="-50">y₂</text>
+                          <text x="-23" y="23" font-size="12" fill="var(--navy)">K</text>
+                        </g>
+                        <g id="sm-pred">
+                          <path id="sm-line" stroke="var(--rust)" stroke-width="1.1" stroke-dasharray="2.4 1.7" fill="none"/>
+                          <path id="sm-square" stroke="var(--navy)" stroke-width=".63" fill="none"/>
+                          <circle id="sm-start" r="2.65" fill="var(--bg)" stroke="var(--rust)" stroke-width="1.2"/>
+                          <circle id="sm-ball" r="2.95" fill="var(--rust)" stroke="var(--bg)" stroke-width=".7"/>
+                          <use href="#sm-diamond" id="sm-end"/>
+                        </g>
+                      </g>
+                      <g transform="translate(195 85)">
+                        <path fill="var(--wash)" fill-rule="evenodd" d="M-46 0a46 46 0 1 0 92 0a46 46 0 1 0 -92 0M-21 0a21 21 0 1 0 42 0a21 21 0 1 0 -42 0"/>
+                        <circle r="21" fill="url(#sm-hatch)"/>
+                        <use href="#sm-axes"/>
+                        <g stroke="var(--navy)" stroke-width="1.05" fill="none"><circle r="46"/><circle r="21"/></g>
+                        <g fill="var(--ink)" font-size="9.4" font-family="Georgia,serif" font-style="italic">
+                          <text x="48" y="10">x₁</text><text x="-13" y="-50">x₂</text>
+                        </g>
+                        <g id="sm-samples"></g>
+                      </g>
+                    </svg>
+                  </div>
+                  <a class="paper-link" href="/Hard-Constrained-ML-Survey/">Machine Learning with Hard Constraints: From Prediction to Generation</a>
+                  <div class="paper-content">
+                    <div class="authors">
+                      <span class="author-self">Enming Liang</span> and <a class="name-link" href="https://www.mhchen.com/">Minghua Chen</a>.
+                    </div>
+                    <span class="venue"><strong>Survey</strong> · Preprint 2026</span>
+                    <div class="paper-actions">
+                      <a href="/Hard-Constrained-ML-Survey/assets/preprint.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+                      <a href="/Hard-Constrained-ML-Survey/" target="_blank" rel="noopener noreferrer">Project Page ↗</a>
+                      <button type="button" id="survey-play" aria-controls="survey-motion" hidden>Play</button>
+                    </div>
+                  </div>
+                </article>
+
                 <article class="paper-item">
                   <a class="paper-figure" href="/assets/img/papers/inn_pgd.png" target="_blank" rel="noopener noreferrer" aria-label="View research figure"><img src="/assets/img/papers/inn_pgd.png" alt="Hom-PGD+ framework" class="paper-image" loading="lazy" decoding="async"></a>
                   <a href="https://icml.cc/virtual/2026/poster/62871" class="paper-link">
