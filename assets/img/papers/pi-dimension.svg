@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 154" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="#252529">
+  <title>Different input orders, one latent representation</title>
+  <desc>Summing the same feature map over a permuted input leaves the latent vector and decoded prediction unchanged. For Wasserstein-stable targets at fixed accuracy and element dimension, logarithmic latent dimension in N suffices.</desc>
+  <defs>
+    <circle id="a" r="5.5" fill="#749ec7" stroke="#325e8b"/>
+    <path id="b" d="M0-6.4 6 5H-6Z" fill="#efae71" stroke="#ae5327"/>
+    <rect id="c" x="-5" y="-5" width="10" height="10" rx="1" fill="#a39acb" stroke="#695691"/>
+    <path id="d" d="M0-6.6 6.6 0 0 6.6-6.6 0Z" fill="#76b7a0" stroke="#30735e"/>
+    <marker id="arrow" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><path d="M0 0L6 2.5 0 5 1 2.5Z" fill="#464950"/></marker>
+  </defs>
+  <g font-size="13">
+    <text x="47" y="18">Input set</text>
+    <text x="168" y="18">Latent space</text>
+  </g>
+  <g fill="none" stroke-width="1.35">
+    <path d="M14 39C14 74 58 76 58 111" stroke="#447eb3"/>
+    <path d="M36 39C36 74 80 76 80 111" stroke="#d57b33" stroke-dasharray="4 2"/>
+    <path d="M58 39C58 74 14 76 14 111" stroke="#8671af" stroke-dasharray="2 2"/>
+    <path d="M80 39C80 74 36 76 36 111" stroke="#438c77"/>
+  </g>
+  <use href="#a" x="14" y="39"/><use href="#b" x="36" y="39"/><use href="#c" x="58" y="39"/><use href="#d" x="80" y="39"/>
+  <use href="#c" x="14" y="111"/><use href="#d" x="36" y="111"/><use href="#a" x="58" y="111"/><use href="#b" x="80" y="111"/>
+  <text x="47" y="139">Permuted set</text>
+  <g stroke="#464950" stroke-width="1.2" fill="none" marker-end="url(#arrow)">
+    <path d="M92 39Q127 39 149 67"/>
+    <path d="M92 111Q127 111 149 83"/>
+    <path d="M191 75H229"/>
+  </g>
+  <g font-size="14" font-style="italic">
+    <text x="119" y="33">Σ φ</text><text x="119" y="128">Σ φ</text>
+    <text x="210" y="66">ρ</text><text x="242" y="79">ŷ</text>
+  </g>
+  <g stroke="white" stroke-width="1">
+    <path fill="#cbdbec" d="M157 39h16v12h-16Z"/>
+    <path fill="#69649c" d="M157 51h16v12h-16Z"/>
+    <path fill="#eeb481" d="M157 63h16v12h-16Z"/>
+    <path fill="#f5deca" d="M157 75h16v12h-16Z"/>
+    <path fill="#8b9dc6" d="M157 87h16v12h-16Z"/>
+    <path fill="#b5b3d6" d="M157 99h16v12h-16Z"/>
+  </g>
+  <path d="M181 39h-4v72h4" fill="none" stroke="#53555c"/>
+  <text x="184" y="79" font-style="italic">m</text>
+  <text x="184" y="139" font-size="14" font-style="italic">m = O(<tspan font-style="normal">log</tspan> N)</text>
+</svg>
