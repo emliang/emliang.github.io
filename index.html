@@ -31,8 +31,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap"
     >
-    <link rel="stylesheet" href="/assets/css/site-design.css?v=20261218">
-    <script src="/assets/js/survey-motion.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/site-design.css?v=20261218-iclr3">
+    <script src="/assets/js/survey-motion.js?v=3" defer></script>
     <link rel="stylesheet" href="/assets/css/site-header.css?v=20261125b">
   </head>
 
@@ -109,7 +109,7 @@
                 <span class="tab-full">ML &hArr; Optimization</span>
                 <span class="tab-short">ML &amp; Opt.</span>
               </span>
-              <span class="research-tab-count">11</span>
+              <span class="research-tab-count">14</span>
             </button>
             <button
               class="research-tab"
@@ -230,7 +230,7 @@
               <div class="paper-list">
                 <article class="paper-item survey-preprint">
                   <div class="paper-figure">
-                    <svg id="survey-motion" class="paper-image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 154" role="img" aria-labelledby="sm-title sm-desc">
+                    <svg id="survey-motion" class="paper-image paper-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 154" role="img" aria-labelledby="sm-title sm-desc">
                       <title id="sm-title">Hard-constrained prediction and generation</title>
                       <desc id="sm-desc">A prediction outside a clipped disk moves perpendicularly onto its straight boundary. Candidate points move into an annulus, ending in two clusters. Hatched regions are excluded.</desc>
                       <defs>
@@ -241,26 +241,35 @@
                           <path d="M-56 0H56m-3-1.6L56 0l-3 1.6M0 56V-56m-1.6 3L0-56l1.6 3"/>
                           <path d="M-46-1.6v3.2M46-1.6v3.2M-1.6-46h3.2M-1.6 46h3.2"/>
                         </g>
-                        <g id="sm-diamond"><path d="M0-4.2L4.2 0 0 4.2-4.2 0Z" stroke="var(--bg)" stroke-width=".95" fill="var(--navy)"/></g>
+                        <g id="sm-diamond"><path d="M0-4.2L4.2 0 0 4.2-4.2 0Z" stroke="var(--bg)" stroke-width=".95" fill="var(--boundary)"/></g>
                       </defs>
-                      <g text-anchor="middle" fill="var(--ink)" font-family="Georgia,serif" font-weight="bold" font-size="12.4">
+                      <g text-anchor="middle" fill="var(--ink)" font-family="Georgia,serif" font-weight="normal" font-size="13">
                         <text x="65" y="16">Prediction</text><text x="195" y="16">Generation</text>
                       </g>
                       <g transform="translate(65 85)">
                         <circle r="46" fill="url(#sm-hatch)" stroke="var(--axes)" stroke-width=".77" stroke-dasharray="2 2"/>
-                        <path d="M-11.44-44.56A46 46 0 1 0 44.56 11.44Z" fill="var(--wash)" stroke="var(--navy)" stroke-width="1.08"/>
+                        <path d="M-11.44-44.56A46 46 0 1 0 44.56 11.44Z" fill="var(--wash)" stroke="var(--boundary)" stroke-width="1.08"/>
                         <use href="#sm-axes"/>
-                        <path d="M-21-54.12L54.12 21" stroke="var(--navy)" stroke-width=".7" stroke-dasharray="2 2"/>
-                        <path d="M-11.44-44.56L44.56 11.44" stroke="var(--navy)" stroke-width="1.25"/>
-                        <g fill="var(--ink)" font-size="9.4" font-family="Georgia,serif" font-style="italic">
+                        <path d="M-21-54.12L54.12 21" stroke="var(--boundary)" stroke-width=".7" stroke-dasharray="2 2"/>
+                        <path d="M-11.44-44.56L44.56 11.44" stroke="var(--boundary)" stroke-width="1.25"/>
+                        <g fill="var(--ink)" font-size="10.5" font-family="Georgia,serif" font-style="italic">
                           <text x="48" y="10">y₁</text><text x="-13" y="-50">y₂</text>
-                          <text x="-23" y="23" font-size="12" fill="var(--navy)">K</text>
+                          <text x="-23" y="23" font-size="12" fill="var(--boundary)">K</text>
+                        </g>
+                        <g fill="none" stroke="#bf604a" stroke-width=".55" stroke-dasharray="2 1.7" opacity=".65">
+                          <path d="M13.45-32.56A31.11 31.11 0 0 0 44.56-1.45"/>
+                          <path d="M2.56-32.56A42 42 0 0 0 44.56 9.44"/>
+                          <path d="M24.56-32.56A20 20 0 0 0 44.56-12.56"/>
+                        </g>
+                        <g font-family="Georgia,serif" font-style="italic" font-size="11.5">
+                          <text x="40" y="-42" fill="var(--rust)">ŷ</text>
+                          <text x="5" y="-12" fill="var(--ink)">y*</text>
                         </g>
                         <g id="sm-pred">
-                          <path id="sm-line" stroke="var(--rust)" stroke-width="1.1" stroke-dasharray="2.4 1.7" fill="none"/>
-                          <path id="sm-square" stroke="var(--navy)" stroke-width=".63" fill="none"/>
-                          <circle id="sm-start" r="2.65" fill="var(--bg)" stroke="var(--rust)" stroke-width="1.2"/>
-                          <circle id="sm-ball" r="2.95" fill="var(--rust)" stroke="var(--bg)" stroke-width=".7"/>
+                          <path id="sm-line" stroke="var(--rust)" stroke-width="1.6" stroke-dasharray="3 1.5" fill="none"/>
+                          <path id="sm-square" stroke="var(--boundary)" stroke-width=".63" fill="none"/>
+                          <circle id="sm-start" r="3.2" fill="var(--bg)" stroke="var(--rust)" stroke-width="1.2"/>
+                          <circle id="sm-ball" r="3.45" fill="var(--rust)" stroke="var(--bg)" stroke-width=".7"/>
                           <use href="#sm-diamond" id="sm-end"/>
                         </g>
                       </g>
@@ -268,9 +277,9 @@
                         <path fill="var(--wash)" fill-rule="evenodd" d="M-46 0a46 46 0 1 0 92 0a46 46 0 1 0 -92 0M-21 0a21 21 0 1 0 42 0a21 21 0 1 0 -42 0"/>
                         <circle r="21" fill="url(#sm-hatch)"/>
                         <use href="#sm-axes"/>
-                        <g stroke="var(--navy)" stroke-width="1.05" fill="none"><circle r="46"/><circle r="21"/></g>
-                        <g fill="var(--ink)" font-size="9.4" font-family="Georgia,serif" font-style="italic">
-                          <text x="48" y="10">x₁</text><text x="-13" y="-50">x₂</text>
+                        <g stroke="var(--boundary)" stroke-width=".72" fill="none"><circle r="46"/><circle r="21"/></g>
+                        <g fill="var(--ink)" font-size="10.5" font-family="Georgia,serif" font-style="italic">
+                          <text x="51" y="12" paint-order="stroke" stroke="white" stroke-width="2">x₁</text><text x="-14" y="-51" paint-order="stroke" stroke="white" stroke-width="2">x₂</text>
                         </g>
                         <g id="sm-samples"></g>
                       </g>
@@ -287,6 +296,19 @@
                       <a href="/Hard-Constrained-ML-Survey/" target="_blank" rel="noopener noreferrer">Project Page ↗</a>
                       <button type="button" id="survey-play" aria-controls="survey-motion" hidden>Play</button>
                     </div>
+                  </div>
+                </article>
+
+                <article class="paper-item" id="flow-map-alignment">
+                  <a class="paper-figure" href="/assets/img/papers/flow-map-alignment.svg" target="_blank" rel="noopener noreferrer">
+                    <img class="paper-image paper-diagram" src="/assets/img/papers/flow-map-alignment.svg" alt="One-step and two-step flow maps from the same source. The adjoint pulls the terminal gradient back to the intermediate state for the local velocity update." loading="lazy" decoding="async">
+                  </a>
+                  <span class="paper-link">Simulation-Free Flow Map Alignment for High-Fidelity Any-Step Constrained Generation.</span>
+                  <div class="paper-content">
+                    <div class="authors">
+                      <span class="author-self">Enming Liang</span><sup>&dagger;</sup> and <a class="name-link" href="https://www.mhchen.com/">Minghua Chen</a><sup>&dagger;</sup>.
+                    </div>
+                    <span class="venue">ICLR 2027</span>.
                   </div>
                 </article>
 
@@ -397,6 +419,32 @@
             <div class="topic-section">
               <h3 class="topic-title">Learning and Optimization Theory</h3>
               <div class="paper-list">
+                <article class="paper-item" id="looped-networks">
+                  <a class="paper-figure" href="/assets/img/papers/looped-networks.svg" target="_blank" rel="noopener noreferrer">
+                    <img class="paper-image paper-diagram" src="/assets/img/papers/looped-networks.svg" alt="Approximation error frontiers for stored modules versus total module calls" loading="lazy" decoding="async">
+                  </a>
+                  <span class="paper-link">How Much Can Loops Replace Parameters? Sharp Parameter–Computation Frontiers for Looped Neural Networks.</span>
+                  <div class="paper-content">
+                    <div class="authors">
+                      <span class="author-self">Enming Liang</span><sup>&dagger;</sup> and <a class="name-link" href="https://www.mhchen.com/">Minghua Chen</a><sup>&dagger;</sup>.
+                    </div>
+                    <span class="venue">ICLR 2027</span>.
+                  </div>
+                </article>
+
+                <article class="paper-item" id="lp-rescaling">
+                  <a class="paper-figure" href="/assets/img/papers/lp-rescaling.svg" target="_blank" rel="noopener noreferrer">
+                    <img class="paper-image paper-diagram" src="/assets/img/papers/lp-rescaling.svg" alt="Scaling one constraint changes edge weights but preserves the graph structure" loading="lazy" decoding="async">
+                  </a>
+                  <span class="paper-link">Rescaling Matters: Beyond Permutation Equivariance in Graph Neural Networks for Linear Programs.</span>
+                  <div class="paper-content">
+                    <div class="authors">
+                      <a href="https://Richard99998.github.io" class="name-link">Ruizhe Li</a>, Jialin Liu, <span class="author-self">Enming Liang</span>, and <a class="name-link" href="https://www.mhchen.com/">Minghua Chen</a>.
+                    </div>
+                    <span class="venue">ICLR 2027</span>.
+                  </div>
+                </article>
+
                 <article class="paper-item">
                   <a class="paper-figure" href="/assets/img/papers/pi_dim.png?v=20261124" target="_blank" rel="noopener noreferrer" aria-label="View research figure"><img src="/assets/img/papers/pi_dim.png?v=20261124" alt="Four-stage proof sketch of logarithmic latent dimension sufficiency for permutation-invariant functions" class="paper-image" loading="lazy" decoding="async"></a>
                   <a href="https://proceedings.mlr.press/v306/zhou26ac.html" class="paper-link">
@@ -817,15 +865,17 @@
           });
         });
 
-        const initialHash = window.location.hash.slice(1);
-        activateTab(validIds.has(initialHash) ? initialHash : "highlights", false);
+        function openResearchTarget() {
+          const target = document.getElementById(window.location.hash.slice(1));
+          const panel = target?.closest(".research-panel");
+          if (!panel) return;
+          activateTab(panel.id, false);
+          if (target !== panel) target.scrollIntoView({ block: "start" });
+        }
 
-        window.addEventListener("hashchange", function () {
-          const nextHash = window.location.hash.slice(1);
-          if (validIds.has(nextHash)) {
-            activateTab(nextHash, false);
-          }
-        });
+        activateTab("highlights", false);
+        openResearchTarget();
+        window.addEventListener("hashchange", openResearchTarget);
       });
     </script>
   </body>

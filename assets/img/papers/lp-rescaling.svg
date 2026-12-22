@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 154" font-family="Georgia,serif" text-anchor="middle" font-size="12" fill="#272727">
+  <title>Equivalent LPs under positive row scaling</title>
+  <defs>
+    <g id="nodes">
+      <g stroke="#646464" stroke-width=".55">
+        <circle cx="-29" cy="0" r="10" fill="#fac49b"/><circle cx="29" cy="0" r="10" fill="#fac49b"/>
+        <circle cx="-42" cy="62" r="10" fill="#b7d7f1"/><circle cx="0" cy="62" r="10" fill="#b7d7f1"/><circle cx="42" cy="62" r="10" fill="#b7d7f1"/>
+      </g>
+      <g font-style="italic">
+        <text x="-42" y="65">x₁</text><text y="65">x₂</text><text x="42" y="65">x₃</text>
+        <text x="29" y="3">b₂</text>
+      </g>
+      <text x="7" y="33">3</text><text x="44" y="36">1</text>
+    </g>
+    <g id="graph" stroke="#63676a" fill="none"><path d="M0 62L29 0 42 62"/></g>
+    <path id="row" d="M-42 62L-29 0 0 62" stroke="#be5435" fill="none"/>
+  </defs>
+  <g font-size="13" font-style="italic"><text x="56" y="16">Ax ≤ b</text><text x="204" y="16">DAx ≤ Db</text></g>
+  <g transform="translate(56 40)">
+    <use href="#graph"/><use href="#row"/><use href="#nodes"/>
+    <text x="-29" y="3" font-style="italic">b₁</text>
+    <g fill="#a63720"><text x="-44" y="36">1</text><text x="-7" y="33">2</text></g>
+  </g>
+  <g transform="translate(204 40)">
+    <use href="#graph"/><use href="#row" stroke-width="2"/><use href="#nodes"/>
+    <text x="-29" y="3" font-style="italic">2b₁</text>
+    <g fill="#a63720"><text x="-44" y="36">2</text><text x="-7" y="33">4</text></g>
+  </g>
+  <path d="M110 64H150L144 61M150 64L144 67" stroke="#444" fill="none"/>
+  <text x="130" y="55" font-size="11" fill="#a63720">Row 1 × 2</text>
+  <g font-size="12" font-style="italic">
+    <text x="56" y="137">x₁ + 2x₂ ≤ b₁</text>
+    <text x="204" y="137">2x₁ + 4x₂ ≤ 2b₁</text>
+  </g>
+</svg>

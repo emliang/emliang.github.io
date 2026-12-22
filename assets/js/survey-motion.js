@@ -6,7 +6,12 @@
   const end = figure.querySelector("#sm-end");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const duration = 6100;
-  const fract = x => x - Math.floor(x);
+  // Deterministic, independent draws avoid visible spokes in the illustrative clusters.
+  let seed = 17;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
   const move = (node, x, y) => node.setAttribute("transform", `translate(${x} ${y})`);
   function ease(t) {
     const p = Math.max(0, Math.min(1, t));
@@ -21,17 +26,18 @@
   figure.querySelector("#sm-square").setAttribute("d", `M${x} ${y}l3 3 3 -3 -3 -3`);
 
   // Illustrative paths into two clusters within the annulus, not experimental data.
-  const particles = Array.from({ length: 42 }, (_, i) => {
+  const particles = Array.from({ length: 360 }, (_, i) => {
     const dot = document.createElementNS(figure.namespaceURI, "circle");
-    dot.setAttribute("r", "1.65");
+    dot.setAttribute("r", "0.96");
+    dot.setAttribute("opacity", "0.64");
     samples.append(dot);
-    const angle = (i % 3 === 0 ? -0.6 : 2.32) + (fract(i * 0.618034) - 0.5) * 1.58;
+    const angle = (i % 2 === 0 ? -0.72 : 2.32) + (random() + random() - 1) * 1.04;
     return {
-      dot, angle,
-      radius: 25 + 17 * fract(i * 0.414214 + 0.31),
-      initialAngle: angle + (fract(i * 0.7236 + 0.2) - 0.5) * 2.85,
-      initialRadius: i % 4 === 0 ? 6 + 10 * fract(i * 0.73) : 49 + 8 * fract(i * 0.79),
-      delay: fract(i * 0.387) * 1550
+      dot, angle, color: i % 2 === 0 ? "var(--rust)" : "var(--samples)",
+      radius: 24 + 9.5 * (random() + random()),
+      initialAngle: angle + (random() - 0.5) * 2.85,
+      initialRadius: random() < 0.3 ? 6 + 10 * random() : 48 + 5 * random(),
+      delay: random() * 1550
     };
   });
 
@@ -48,9 +54,9 @@
       const inside = r >= 22.7 && r <= 44.3;
       if (inside !== p.inside) {
         p.inside = inside;
-        p.dot.setAttribute("fill", inside ? "var(--samples)" : "var(--bg)");
-        p.dot.setAttribute("stroke", inside ? "var(--bg)" : "var(--axes)");
-        p.dot.setAttribute("stroke-width", inside ? "0.4" : "0.85");
+        p.dot.setAttribute("fill", inside ? p.color : "var(--bg)");
+        p.dot.setAttribute("stroke", inside ? "none" : p.color);
+        p.dot.setAttribute("stroke-width", inside ? "0" : "0.6");
       }
     }
   }

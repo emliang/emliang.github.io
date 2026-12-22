@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 154" font-family="Georgia,serif" font-size="12" fill="#252529">
+  <title>One-step and two-step predictions with adjoint pullback</title>
+  <desc>The direct map predicts an endpoint from z for the terminal penalty. The split map passes through an intermediate state at t. The terminal gradient is pulled back through the second map to update the local velocity.</desc>
+  <!-- Compact layout of figures/main/method_overview.tex. -->
+  <defs>
+    <marker id="direct" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><path d="M0 0L6 2.5 0 5 1 2.5Z" fill="#704298"/></marker>
+    <marker id="split" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><path d="M0 0L6 2.5 0 5 1 2.5Z" fill="#12649b"/></marker>
+    <marker id="back" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><path d="M0 0L6 2.5 0 5 1 2.5Z" fill="#b44913"/></marker>
+  </defs>
+  <path d="M19 72V132M110 72V132M203 29V132" stroke="#b8b8b8" stroke-dasharray="1 3" fill="none"/>
+  <path d="M9 132H246L241 129M246 132L241 135M19 129v6M110 129v6M203 129v6" stroke="#767676" fill="none" stroke-width=".85"/>
+  <g text-anchor="middle">
+    <text x="19" y="148">0</text><text x="110" y="148" font-style="italic">t</text><text x="203" y="148">1</text>
+    <text x="234" y="148" font-size="10.5">time</text>
+  </g>
+  <g fill="#704298">
+    <path d="M22 68C62 18 140 29 197 29" fill="none" stroke="#704298" stroke-width="1.7" stroke-dasharray="6 3" marker-end="url(#direct)"/>
+    <rect x="199.5" y="25.5" width="7" height="7"/>
+    <text x="111" y="20" text-anchor="middle" font-style="italic">T<tspan baseline-shift="sub" font-size="9">θ</tspan>(z; 0, 1)</text>
+    <text x="212" y="33" font-size="11">1-step</text>
+  </g>
+  <circle cx="19" cy="72" r="3.3"/><text x="6" y="76" font-style="italic">z</text>
+  <g fill="#12649b">
+    <g fill="none" stroke="#12649b" stroke-width="1.7" marker-end="url(#split)">
+      <path d="M24 72H104"/><path d="M116 72H197"/>
+    </g>
+    <circle cx="110" cy="72" r="3.4" fill="white" stroke="#12649b" stroke-width="1.6"/>
+    <circle cx="203" cy="72" r="3.8"/>
+    <g text-anchor="middle" font-style="italic">
+      <text x="63" y="62">T<tspan baseline-shift="sub" font-size="9">θ</tspan>(·; 0, t)</text>
+      <text x="110" y="60">x̂<tspan baseline-shift="sub" font-size="9">t</tspan></text>
+      <text x="158" y="62">T<tspan baseline-shift="sub" font-size="9">θ</tspan>(·; t, 1)</text>
+      <text x="203" y="60">ŷ<tspan baseline-shift="sub" font-size="9">t</tspan></text>
+    </g>
+    <text x="212" y="76" font-size="11">2-step</text>
+  </g>
+  <g fill="#b44913">
+    <path d="M201 78C187 132 128 132 112 78" stroke="#b44913" fill="none" stroke-width="1.6" stroke-dasharray="5 2 1 2" marker-end="url(#back)"/>
+    <text x="156" y="95" text-anchor="middle" font-size="11">Adjoint</text>
+    <text x="156" y="107" text-anchor="middle" font-size="11">pullback</text>
+    <text x="96" y="92" font-style="italic">â<tspan baseline-shift="sub" font-size="9">t</tspan></text>
+    <text x="207" y="92" font-style="italic">∇ρ(ŷ<tspan baseline-shift="sub" font-size="9">t</tspan>)</text>
+  </g>
+</svg>

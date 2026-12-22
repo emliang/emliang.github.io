@@ -43,7 +43,8 @@ body.home-page .hero-position strong{font-weight:600;color:var(--ink)}
 .home-page .paper-figure{display:block;width:100%;border-radius:5px}
 .home-page .paper-image{display:block;width:100%;height:154px;object-fit:contain;background:transparent;border:0;border-radius:0;mix-blend-mode:multiply}
 .home-page .paper-link{display:block;color:var(--ink);font-size:17px;line-height:1.45;font-weight:600;margin-bottom:7px}
-.home-page .paper-link:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.home-page span.paper-link{text-wrap:balance}
+.home-page a.paper-link:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .home-page .authors{font-size:14px;line-height:1.55;color:var(--muted);margin-bottom:4px}
 .home-page .authors a{color:var(--muted)}
 .home-page .author-self{font-weight:500;color:var(--body)}
@@ -54,7 +55,7 @@ body.home-page .hero-position strong{font-weight:600;color:var(--ink)}
 .home-page .paper-actions a{color:var(--blue)}
 .home-page .survey-link{white-space:nowrap;font-size:14px;font-weight:500;margin-left:3px}
 .home-page .survey-preprint .venue strong{color:var(--body);font-weight:600}
-#survey-motion{--bg:#fff;--navy:#1b4d89;--samples:#354f94;--rust:#b54935;--wash:#e8edf8;--axes:#8994aa;--hatch:#c7ced9}
+#survey-motion{--bg:#fff;--boundary:#53565b;--samples:#3376af;--rust:#c34628;--wash:#f2f2f0;--axes:#838383;--hatch:#ccc}
 #survey-play{padding:0;border:0;background:none;color:var(--blue);font:inherit;cursor:pointer}
 #survey-play:hover{text-decoration:underline;text-underline-offset:3px}
 .home-page .overview-shell,.home-page .background-shell{border-top:1px solid var(--line);padding-top:34px;margin-top:42px}
@@ -222,7 +223,7 @@ body.home-page .paper-actions a{display:inline-flex;align-items:center;min-heigh
 body.home-page .paper-figure{grid-column:1;grid-row:3;justify-self:stretch;width:100%;max-width:none;margin-top:0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:transparent}
 body.home-page .heatwave-paper .paper-figure{width:100%;margin-left:0}
 body.home-page .paper-image{display:block;width:100%;height:126px;object-fit:contain;margin:auto}
-body.home-page .heatwave-paper .paper-image{height:126px}
+body.home-page .paper-diagram{height:auto;aspect-ratio:260/154;max-width:288px}
 body.home-page .overview-shell,body.home-page .background-shell{padding:22px 8px 0;margin-top:24px}
 body.home-page .overview-shell h2,body.home-page .background-shell h2{font-size:21px;margin-bottom:16px}
 body.home-page .overview-shell>p,body.home-page .background-shell>p{font-size:14.5px;line-height:1.8}
